@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ecece2">
+  <meta name="description" content="VEINA — áo dài Việt thanh lịch, hiện đại và đầy bản sắc.">
+  <link rel="canonical" href="https://thaiai.id.vn/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VEINA">
+  <meta property="og:url" content="https://thaiai.id.vn/">
+  <meta property="og:title" content="VEINA — Áo dài Việt, dáng mới">
+  <meta property="og:description" content="VEINA — áo dài Việt thanh lịch, hiện đại và đầy bản sắc.">
+  <meta property="og:image" content="https://thaiai.id.vn/veina-logo.png">
+  <title>VEINA — Áo dài Việt, dáng mới</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="VEINA - trang chủ"><img src="veina-logo.png" alt="VEINA"><span>ÁO DÀI · TÂM HỒN VIỆT</span></a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#collection">Bộ sưu tập</a>
+      <a href="#collection" data-nav-category="Áo dài">Áo dài</a>
+      <a href="#collection" data-nav-category="Phối áo dài">Phối áo dài</a>
+      <a href="#order-guide">Hướng dẫn mua</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box" for="search-input">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="search-input" type="search" placeholder="Tìm áo dài" autocomplete="off">
+      </label>
+      <button class="cart-trigger" id="open-cart" type="button" aria-label="Mở giỏ hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <span class="cart-label">Giỏ hàng</span>
+        <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">VEINA · BỘ SƯU TẬP 2026</p>
+        <h1 id="hero-title">Nét Việt,<br><em>dáng mới.</em></h1>
+        <p>Áo dài cho những ngày đáng nhớ — thanh lịch trong cốt cách, tự do trong cách bạn chọn mình.</p>
+        <a class="button button-dark" href="#collection">Khám phá bộ sưu tập <span aria-hidden="true">↗</span></a>
+        <div class="hero-signature">Tôn vinh vẻ đẹp Việt theo cách hôm nay</div>
+      </div>
+      <div class="hero-media" id="hero-slider" role="region" aria-roledescription="carousel" aria-label="Sản phẩm nổi bật">
+        <div class="hero-slides" id="hero-slides"></div>
+        <div class="hero-slider-controls">
+          <button class="hero-arrow" id="hero-previous" type="button" aria-label="Ảnh sản phẩm trước">‹</button>
+          <div class="hero-dots" id="hero-dots" role="group" aria-label="Chọn ảnh sản phẩm"></div>
+          <button class="hero-autoplay" id="hero-autoplay" type="button" aria-label="Tạm dừng trình chiếu">Ⅱ</button>
+          <button class="hero-arrow" id="hero-next" type="button" aria-label="Ảnh sản phẩm tiếp theo">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection section-wrap" id="collection" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ÁO DÀI VIỆT NAM · BỘ SƯU TẬP MẪU</p>
+          <h2 id="collection-title">Dáng Việt, chuyện mình.</h2>
+        </div>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="filter-list" id="filter-list" role="group" aria-label="Lọc theo danh mục"></div>
+        <label class="sort-control" for="sort-select">
+          <span>Sắp xếp</span>
+          <select id="sort-select">
+            <option value="featured">Nổi bật</option>
+            <option value="price-asc">Giá thấp đến cao</option>
+            <option value="price-desc">Giá cao đến thấp</option>
+            <option value="name">Tên A–Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="eyebrow">NO MATCHES</p>
+        <h3>Chưa tìm thấy sản phẩm phù hợp.</h3>
+        <p>Thử từ khóa khác hoặc chọn danh mục khác nhé.</p>
+        <button class="text-button" id="clear-filters" type="button">Xem tất cả sản phẩm</button>
+      </div>
+    </section>
+
+    <section class="brand-editorial" aria-labelledby="brand-editorial-title">
+      <div class="brand-editorial-photo">
+        <img id="brand-story-image" alt="Áo dài lụa trong bộ sưu tập VEINA" loading="lazy">
+        <div class="editorial-photo-caption">
+          <span>VEINA · BẢN SẮC</span>
+          <span>Một nét chạm thật riêng</span>
+        </div>
+      </div>
+      <div class="brand-editorial-copy">
+        <p class="eyebrow">DI SẢN TRONG NHỊP SỐNG MỚI</p>
+        <h2 id="brand-editorial-title">Vẻ đẹp Việt,<br><em>theo cách của bạn.</em></h2>
+        <p>Mỗi tà áo dài là một cách kể chuyện. VEINA trân trọng nét duyên truyền thống và dành khoảng không để bạn tự viết tiếp câu chuyện của riêng mình.</p>
+        <a class="editorial-link" href="#collection">Tìm thiết kế dành cho bạn <span aria-hidden="true">↗</span></a>
+        <div class="editorial-signature">
+          <span>ÁO DÀI · TÂM HỒN VIỆT</span>
+          <span>01 — VEINA JOURNAL</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-guide section-wrap" id="order-guide" aria-labelledby="order-guide-title">
+      <div class="order-guide-heading">
+        <div>
+          <p class="eyebrow">ĐẶT HÀNG CÙNG VEINA</p>
+          <h2 id="order-guide-title">Ba bước chọn tà áo<br><em>thật vừa vặn.</em></h2>
+        </div>
+        <p>Chọn mẫu bạn yêu thích, xem hướng dẫn kích cỡ trong chi tiết sản phẩm, rồi gửi thông tin để VEINA liên hệ xác nhận.</p>
+      </div>
+      <ol class="order-steps">
+        <li class="order-step">
+          <span class="order-step-number">01</span>
+          <div>
+            <h3>Chọn thiết kế</h3>
+            <p>Xem ảnh, màu sắc và giá tham khảo của từng mẫu trong bộ sưu tập.</p>
+          </div>
+        </li>
+        <li class="order-step">
+          <span class="order-step-number">02</span>
+          <div>
+            <h3>Chọn kích cỡ</h3>
+            <p>Chọn size mẫu; mở hướng dẫn đo trong chi tiết sản phẩm nếu cần tư vấn thêm.</p>
+          </div>
+        </li>
+        <li class="order-step">
+          <span class="order-step-number">03</span>
+          <div>
+            <h3>Gửi thông tin</h3>
+            <p>Gửi đơn hàng và chờ VEINA liên hệ xác nhận tình trạng sản phẩm, giá và giao hàng.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <p class="eyebrow">VEINA · KẾT NỐI</p>
+        <h2 id="contact-title">Chúng mình luôn sẵn lòng<br><em>tư vấn tà áo của bạn.</em></h2>
+        <p class="contact-intro">Liên hệ VEINA để được tư vấn mẫu áo dài lụa và kích cỡ phù hợp.</p>
+        <dl class="contact-details">
+          <div>
+            <dt>Địa chỉ</dt>
+            <dd>Hà Nội</dd>
+          </div>
+          <div>
+            <dt>Điện thoại</dt>
+            <dd><a href="tel:0969782404">0969 782 404</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>hello@veina.example</dd>
+          </div>
+        </dl>
+        <a class="button button-dark contact-call" href="tel:0969782404">Gọi VEINA <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="contact-map">
+        <iframe
+          title="Bản đồ khu vực mẫu tại Hà Nội"
+          src="https://maps.google.com/maps?q=Hanoi%2C%20Vietnam&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+        <p>Vị trí bản đồ minh họa tại Hà Nội; sẽ cập nhật khi có địa chỉ cửa hàng.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="#" aria-label="VEINA - trang chủ"><img src="veina-logo.png" alt="VEINA"><span>ÁO DÀI · TÂM HỒN VIỆT</span></a>
+    <p>Giữ nét Việt, mặc theo cách mình.</p>
+    <a class="text-button" href="/admin">Khu vực quản trị</a>
+  </footer>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="detail-title">
+    <button class="dialog-close" type="button" data-close-product aria-label="Đóng chi tiết">×</button>
+    <div class="product-detail" id="product-detail"></div>
+  </dialog>
+
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow">LỰA CHỌN CỦA BẠN</p>
+        <h2 id="cart-title">Giỏ hàng <span id="cart-heading-count"></span></h2>
+      </div>
+      <button class="dialog-close inline-close" type="button" data-close-cart aria-label="Đóng giỏ hàng">×</button>
+    </div>
+    <div class="cart-lines" id="cart-lines"></div>
+    <div class="cart-empty" id="cart-empty" hidden>
+      <p>Giỏ hàng đang chờ món đồ đầu tiên.</p>
+      <button class="button button-dark" type="button" data-close-cart>Tiếp tục mua sắm</button>
+    </div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-subtotal"><span>Tạm tính <small>(giá tham khảo)</small></span><strong id="cart-subtotal"></strong></div>
+      <p>VEINA sẽ xác nhận tình trạng hàng, phí vận chuyển và thanh toán sau khi nhận đơn.</p>
+      <button class="button button-dark checkout-button" id="checkout-button" type="button">Tiến hành đặt hàng <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <button class="dialog-close" type="button" data-close-checkout aria-label="Đóng đặt hàng">×</button>
+    <div class="checkout-content">
+      <p class="eyebrow">ĐẶT HÀNG · VEINA</p>
+      <h2 id="checkout-title">Thông tin nhận hàng</h2>
+      <p class="checkout-note">Thông tin sẽ được mã hóa và chuyển đến cửa hàng để xác nhận đơn. Giá sản phẩm được máy chủ kiểm tra lại trước khi ghi nhận.</p>
+      <form id="checkout-form">
+        <label>Họ và tên<input name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="8" maxlength="20" required></label>
+        <label>Địa chỉ nhận hàng<textarea name="address" autocomplete="street-address" rows="3" required maxlength="300"></textarea></label>
+        <button class="button button-dark checkout-button" type="submit">Xác nhận đặt hàng</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

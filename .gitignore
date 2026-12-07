@@ -1,0 +1,8 @@
+.env
+.dev.vars
+node_modules/
+.wrangler/
+/data/
+cloudflare-migration/
+/img/
+/public/

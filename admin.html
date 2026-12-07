@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7f0">
+  <title>Quản trị cửa hàng — VEINA</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="/" aria-label="VEINA - về cửa hàng"><img src="veina-logo.png" alt="VEINA"><span>QUẢN TRỊ CỬA HÀNG</span></a>
+    <div class="admin-user" id="admin-user" hidden>
+      <span id="current-user"></span>
+      <button class="button button-outline" id="logout-button" type="button">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="login-panel" id="login-panel">
+      <p class="eyebrow">KHU VỰC RIÊNG TƯ</p>
+      <h1>Đăng nhập quản trị</h1>
+      <p class="intro">Dành cho chủ cửa hàng và nhân viên được cấp quyền.</p>
+      <p class="notice error" id="login-error" role="alert" hidden></p>
+      <form id="login-form">
+        <label>Email
+          <input name="email" type="email" autocomplete="username" required maxlength="254">
+        </label>
+        <label>Mật khẩu
+          <input name="password" type="password" autocomplete="current-password" required maxlength="100">
+        </label>
+        <button class="button button-primary" type="submit">Đăng nhập</button>
+      </form>
+      <a class="back-link" href="/">← Quay lại cửa hàng</a>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">KHÔNG GIAN ĐIỀU HÀNH</p>
+          <h1>Quản trị cửa hàng</h1>
+        </div>
+        <button class="button button-outline" id="refresh-button" type="button">Làm mới dữ liệu</button>
+      </div>
+
+      <p class="notice error" id="dashboard-error" role="alert" hidden></p>
+      <div class="admin-notification" id="new-order-notice" role="status" aria-live="polite" hidden>
+        <p id="new-order-notice-text"></p>
+        <button class="button button-outline" id="view-new-orders" type="button">Xem đơn mới</button>
+        <button class="notification-dismiss" id="dismiss-new-order-notice" type="button" aria-label="Ẩn thông báo">×</button>
+      </div>
+      <section class="metrics" aria-label="Tổng quan đơn hàng">
+        <article class="metric-card"><span>Đơn mới</span><strong data-count-status="new">0</strong></article>
+        <article class="metric-card"><span>Đã xác nhận</span><strong data-count-status="confirmed">0</strong></article>
+        <article class="metric-card"><span>Đang chuẩn bị</span><strong data-count-status="preparing">0</strong></article>
+        <article class="metric-card"><span>Đang giao</span><strong data-count-status="shipped">0</strong></article>
+        <article class="metric-card"><span>Hoàn tất</span><strong data-count-status="completed">0</strong></article>
+        <article class="metric-card" data-admin-only hidden><span>Size cần kiểm tra</span><strong id="inventory-check-count">0</strong></article>
+      </section>
+
+      <nav class="admin-tabs" aria-label="Khu vực quản trị">
+        <button class="admin-tab is-active" type="button" data-tab="orders" aria-selected="true">Đơn hàng</button>
+        <button class="admin-tab" type="button" data-tab="products" data-admin-only hidden aria-selected="false">Sản phẩm</button>
+        <button class="admin-tab" type="button" data-tab="users" data-admin-only hidden aria-selected="false">Tài khoản</button>
+      </nav>
+
+      <section class="admin-section" id="orders-section" data-section="orders">
+        <div class="section-toolbar">
+          <div>
+            <h2>Đơn hàng</h2>
+            <p>Đơn mới được lưu an toàn trên máy chủ và có lịch sử cập nhật trạng thái.</p>
+          </div>
+          <div class="order-filters">
+            <label for="order-search">Tìm mã đơn, tên hoặc điện thoại</label>
+            <input id="order-search" type="search" autocomplete="off">
+            <select id="status-filter" aria-label="Lọc đơn hàng">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="new">Đơn mới</option>
+              <option value="confirmed">Đã xác nhận</option>
+              <option value="preparing">Đang chuẩn bị</option>
+              <option value="shipped">Đang giao</option>
+              <option value="completed">Hoàn tất</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+          </div>
+        </div>
+        <div class="order-list" id="order-list" aria-live="polite"></div>
+        <p class="empty-state" id="orders-empty" hidden>Chưa có đơn hàng phù hợp.</p>
+      </section>
+
+      <section class="admin-section" id="products-section" data-section="products" hidden>
+        <div class="section-toolbar">
+          <div>
+            <h2>Danh mục sản phẩm</h2>
+            <p>Thêm mẫu mới hoặc cập nhật thông tin, ảnh và trạng thái hiển thị.</p>
+          </div>
+        </div>
+        <div class="inventory-alerts" id="inventory-alerts" aria-live="polite" hidden></div>
+        <form id="product-create-form" class="product-create-form">
+          <h3>Thêm sản phẩm mới</h3>
+          <div class="product-create-fields">
+            <label>Tên sản phẩm
+              <input name="name" maxlength="160" required>
+            </label>
+            <label>Danh mục
+              <select name="category" required>
+                <option value="Áo dài">Áo dài</option>
+                <option value="Phối áo dài">Phối áo dài</option>
+              </select>
+            </label>
+            <label>Giá tham khảo (₫)
+              <input name="price" type="number" min="1000" max="100000000" step="1000" required>
+            </label>
+            <label>Màu sắc
+              <input name="color" maxlength="50">
+            </label>
+            <label class="product-create-images">Ảnh sản phẩm · mỗi dòng một HTTPS URL hoặc đường dẫn /img/
+              <textarea name="images" rows="3" maxlength="16384" placeholder="https://... hoặc /img/ten-thu-muc/ten-anh.jpg" required></textarea>
+            </label>
+            <label>Size, phân cách bằng dấu phẩy
+              <input name="sizes" value="S, M, L" required>
+            </label>
+            <label class="stock-field">Tồn kho theo size · ví dụ S: 5, M: 0; để trống = chưa theo dõi
+              <input name="stock" maxlength="100" placeholder="S: 5, M: 0">
+            </label>
+            <label class="active-field"><input name="active" type="checkbox" checked> Hiển thị ngay trên cửa hàng</label>
+          </div>
+          <div class="product-create-actions">
+            <button class="button button-primary" type="submit">Thêm sản phẩm</button>
+            <p class="form-message" id="product-create-message" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="product-admin-list" id="product-admin-list"></div>
+      </section>
+
+      <section class="admin-section" id="users-section" data-section="users" hidden>
+        <div class="section-toolbar">
+          <div>
+            <h2>Tài khoản quản trị</h2>
+            <p>Không có đăng ký công khai. Admin tạo và khóa tài khoản tại đây.</p>
+          </div>
+        </div>
+        <div class="user-management">
+          <form id="user-form" class="user-form">
+            <h3>Tạo tài khoản</h3>
+            <label>Email<input name="email" type="email" required maxlength="254"></label>
+            <label>Mật khẩu đăng nhập (ít nhất 12 ký tự)<input name="password" type="password" minlength="12" required maxlength="100"></label>
+            <label>Vai trò
+              <select name="role">
+                <option value="staff">Nhân viên — đơn hàng</option>
+                <option value="admin">Admin — toàn quyền quản trị</option>
+              </select>
+            </label>
+            <button class="button button-primary" type="submit">Tạo tài khoản</button>
+            <p class="form-message" id="user-form-message" role="status"></p>
+          </form>
+          <div class="user-list-wrap">
+            <h3>Tài khoản hiện có</h3>
+            <div class="user-list" id="user-list"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
